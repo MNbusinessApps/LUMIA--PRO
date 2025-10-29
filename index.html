@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L.U.M.I.A - Liability & Underwriting Management Insurance Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>L.U.M.I.A</span>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="welcome">Welcome</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="new-client">New Client</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="current-client">Current Client</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="dashboard">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="asset-calculator">Asset Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="liability-assessment">Liability Assessment</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="coverage-recommendations">Coverage</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Welcome Page -->
+        <section id="welcome" class="page active">
+            <div class="container">
+                <div class="welcome-content">
+                    <div class="welcome-header">
+                        <h1><i class="fas fa-shield-alt"></i> L.U.M.I.A</h1>
+                        <h2>Liability & Underwriting Management Insurance Assistant</h2>
+                        <p>Comprehensive risk assessment and coverage analysis for insurance professionals</p>
+                    </div>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card" onclick="showPage('new-client')">
+                            <i class="fas fa-user-plus"></i>
+                            <h3>New Client</h3>
+                            <p>Create new client profiles and initial assessments</p>
+                        </div>
+                        <div class="feature-card" onclick="showPage('current-client')">
+                            <i class="fas fa-users"></i>
+                            <h3>Current Client</h3>
+                            <p>Update existing client information and coverage</p>
+                        </div>
+                        <div class="feature-card" onclick="showPage('asset-calculator')">
+                            <i class="fas fa-calculator"></i>
+                            <h3>Asset Calculator</h3>
+                            <p>Calculate total assets and coverage requirements</p>
+                        </div>
+                        <div class="feature-card" onclick="showPage('liability-assessment')">
+                            <i class="fas fa-balance-scale"></i>
+                            <h3>Liability Assessment</h3>
+                            <p>Evaluate liability risks and exposure levels</p>
+                        </div>
+                        <div class="feature-card" onclick="showPage('coverage-recommendations')">
+                            <i class="fas fa-chart-pie"></i>
+                            <h3>Coverage Recommendations</h3>
+                            <p>Generate comprehensive coverage suggestions</p>
+                        </div>
+                        <div class="feature-card" onclick="showPage('dashboard')">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>Dashboard</h3>
+                            <p>Overview of all clients and their coverage status</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Client Page -->
+        <section id="new-client" class="page">
+            <div class="container">
+                <h1><i class="fas fa-user-plus"></i> New Client</h1>
+                <form id="new-client-form" class="form-container">
+                    <div class="form-section">
+                        <h3>Client Information</h3>
+                        <div class="form-group">
+                            <label class="form-label">Client Name(s)</label>
+                            <input type="text" id="new-client-name" class="form-input" placeholder="John & Jane Smith" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="new-client-email" class="form-input" placeholder="client@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" id="new-client-phone" class="form-input" placeholder="(555) 123-4567" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address</label>
+                            <textarea id="new-client-address" class="form-input" placeholder="Street Address" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Property Information</h3>
+                        <div class="form-group">
+                            <label class="form-label">Property Value</label>
+                            <input type="number" id="new-property-value" class="form-input" placeholder="500000" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Property Type</label>
+                            <select id="new-property-type" class="form-input" required>
+                                <option value="">Select property type</option>
+                                <option value="single-family">Single Family Home</option>
+                                <option value="condo">Condominium</option>
+                                <option value="townhouse">Townhouse</option>
+                                <option value="commercial">Commercial Property</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Property Age (years)</label>
+                            <input type="number" id="new-property-age" class="form-input" placeholder="10" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Risk Factors</h3>
+                        <div class="form-group">
+                            <label class="form-label">Claims History</label>
+                            <select id="new-claims-history" class="form-input" required>
+                                <option value="">Select claims history</option>
+                                <option value="none">No Claims</option>
+                                <option value="1-2">1-2 Claims</option>
+                                <option value="3-5">3-5 Claims</option>
+                                <option value="more">More than 5 Claims</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Safety Features</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="security-system" class="checkbox-input">
+                                    Security System
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="fire-alarm" class="checkbox-input">
+                                    Fire Alarm
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="sprinklers" class="checkbox-input">
+                                    Sprinkler System
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="storm-resistant" class="checkbox-input">
+                                    Storm Resistant
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('new-client-form')">Reset</button>
+                        <button type="submit" class="btn btn-primary">Save Client</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Current Client Page -->
+        <section id="current-client" class="page">
+            <div class="container">
+                <h1><i class="fas fa-users"></i> Current Client</h1>
+                
+                <div class="form-container">
+                    <div class="form-section">
+                        <h3>Select Client</h3>
+                        <div class="form-group">
+                            <label class="form-label">Choose Client to Update</label>
+                            <select id="current-client-select" class="form-input">
+                                <option value="">Select a client...</option>
+                            </select>
+                        </div>
+                        <div id="client-info" class="client-info" style="display: none;">
+                            <h4>Current Client Information</h4>
+                            <div id="client-details"></div>
+                        </div>
+                    </div>
+
+                    <form id="update-client-form" class="form-container" style="display: none;">
+                        <div class="form-section">
+                            <h3>Update Client Information</h3>
+                            <div class="form-group">
+                                <label class="form-label">Client Name(s)</label>
+                                <input type="text" id="update-client-name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="update-client-email" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" id="update-client-phone" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <textarea id="update-client-address" class="form-input" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Property Information</h3>
+                            <div class="form-group">
+                                <label class="form-label">Property Value</label>
+                                <input type="number" id="update-property-value" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Property Type</label>
+                                <select id="update-property-type" class="form-input" required>
+                                    <option value="">Select property type</option>
+                                    <option value="single-family">Single Family Home</option>
+                                    <option value="condo">Condominium</option>
+                                    <option value="townhouse">Townhouse</option>
+                                    <option value="commercial">Commercial Property</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Property Age (years)</label>
+                                <input type="number" id="update-property-age" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Risk Factors</h3>
+                            <div class="form-group">
+                                <label class="form-label">Claims History</label>
+                                <select id="update-claims-history" class="form-input" required>
+                                    <option value="">Select claims history</option>
+                                    <option value="none">No Claims</option>
+                                    <option value="1-2">1-2 Claims</option>
+                                    <option value="3-5">3-5 Claims</option>
+                                    <option value="more">More than 5 Claims</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Safety Features</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" value="security-system" class="checkbox-input" id="update-security">
+                                        Security System
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" value="fire-alarm" class="checkbox-input" id="update-fire">
+                                        Fire Alarm
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" value="sprinklers" class="checkbox-input" id="update-sprinklers">
+                                        Sprinkler System
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" value="storm-resistant" class="checkbox-input" id="update-storm">
+                                        Storm Resistant
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="showPage('current-client')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Update Client</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page">
+            <div class="container">
+                <h1><i class="fas fa-chart-bar"></i> Dashboard</h1>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-content">
+                            <h3 id="total-clients">0</h3>
+                            <p>Total Clients</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div class="stat-content">
+                            <h3 id="total-value">$0</h3>
+                            <p>Total Property Value</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-content">
+                            <h3 id="high-risk-count">0</h3>
+                            <p>High Risk Clients</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clients-section">
+                    <h3>Client Overview</h3>
+                    <div id="clients-grid" class="clients-grid">
+                        <!-- Client cards will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Asset Calculator Page -->
+        <section id="asset-calculator" class="page">
+            <div class="container">
+                <h1><i class="fas fa-calculator"></i> Asset Calculator</h1>
+                
+                <form id="asset-calculator-form" class="form-container">
+                    <div class="form-section">
+                        <h3>Real Estate</h3>
+                        <div class="form-group">
+                            <label class="form-label">Primary Residence Value</label>
+                            <input type="number" id="primary-residence" class="form-input" placeholder="500000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Additional Properties Value</label>
+                            <input type="number" id="additional-properties" class="form-input" placeholder="300000">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Personal Property</h3>
+                        <div class="form-group">
+                            <label class="form-label">Vehicle Value</label>
+                            <input type="number" id="vehicle-value" class="form-input" placeholder="50000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Jewelry Value</label>
+                            <input type="number" id="jewelry-value" class="form-input" placeholder="25000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Electronics Value</label>
+                            <input type="number" id="electronics-value" class="form-input" placeholder="15000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Other Personal Property</label>
+                            <input type="number" id="other-property" class="form-input" placeholder="30000">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('asset-calculator-form')">Reset</button>
+                        <button type="submit" class="btn btn-primary">Calculate Total Assets</button>
+                    </div>
+                </form>
+
+                <div id="asset-results" class="results-section" style="display: none;">
+                    <h3>Asset Summary</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <label>Real Estate:</label>
+                            <span id="real-estate-total">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <label>Personal Property:</label>
+                            <span id="personal-property-total">$0</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <label><strong>Total Assets:</strong></label>
+                            <span id="total-assets">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Liability Assessment Page -->
+        <section id="liability-assessment" class="page">
+            <div class="container">
+                <h1><i class="fas fa-balance-scale"></i> Liability Assessment</h1>
+                
+                <form id="liability-form" class="form-container">
+                    <div class="form-section">
+                        <h3>Risk Factors</h3>
+                        <div class="form-group">
+                            <label class="form-label">Property Type</label>
+                            <select id="liability-property-type" class="form-input">
+                                <option value="">Select property type</option>
+                                <option value="low">Low Risk (Single Family)</option>
+                                <option value="medium">Medium Risk (Condo/Townhouse)</option>
+                                <option value="high">High Risk (Commercial)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Claims History</label>
+                            <select id="liability-claims-history" class="form-input">
+                                <option value="">Select claims history</option>
+                                <option value="none">No Claims</option>
+                                <option value="low">Low (1-2 claims)</option>
+                                <option value="medium">Medium (3-5 claims)</option>
+                                <option value="high">High (5+ claims)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Property Age</label>
+                            <select id="liability-property-age" class="form-input">
+                                <option value="">Select property age</option>
+                                <option value="new">New (0-5 years)</option>
+                                <option value="modern">Modern (6-15 years)</option>
+                                <option value="mature">Mature (16-30 years)</option>
+                                <option value="old">Old (30+ years)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Safety Features Score</label>
+                            <input type="range" id="safety-score" class="form-range" min="1" max="10" value="5">
+                            <span id="safety-score-display">5</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('liability-form')">Reset</button>
+                        <button type="submit" class="btn btn-primary">Assess Liability</button>
+                    </div>
+                </form>
+
+                <div id="liability-results" class="results-section" style="display: none;">
+                    <h3>Liability Assessment Results</h3>
+                    <div class="assessment-summary">
+                        <div class="risk-level">
+                            <h4 id="risk-level">Risk Level: -</h4>
+                            <p id="risk-description"></p>
+                        </div>
+                        <div class="recommended-coverage">
+                            <h4>Recommended Coverage</h4>
+                            <p id="recommended-coverage-amount">$0</p>
+                        </div>
+                        <div class="risk-factors">
+                            <h4>Key Risk Factors</h4>
+                            <ul id="risk-factors-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coverage Recommendations Page -->
+        <section id="coverage-recommendations" class="page">
+            <div class="container">
+                <h1><i class="fas fa-chart-pie"></i> Coverage Recommendations</h1>
+                
+                <form id="coverage-form" class="form-container">
+                    <div class="form-section">
+                        <h3>Select Client</h3>
+                        <div class="form-group">
+                            <label class="form-label">Choose Client for Recommendations</label>
+                            <select id="coverage-client-select" class="form-input">
+                                <option value="">Select a client...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="showPage('dashboard')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Generate Recommendations</button>
+                    </div>
+                </form>
+
+                <div id="coverage-results" class="results-section" style="display: none;">
+                    <h3>Coverage Recommendations</h3>
+                    <div class="recommendations-container">
+                        <div class="coverage-section">
+                            <h4>Property Coverage</h4>
+                            <div id="property-coverage"></div>
+                        </div>
+                        <div class="coverage-section">
+                            <h4>Liability Coverage</h4>
+                            <div id="liability-coverage"></div>
+                        </div>
+                        <div class="coverage-section">
+                            <h4>Additional Coverage</h4>
+                            <div id="additional-coverage"></div>
+                        </div>
+                        <div class="cost-summary">
+                            <h4>Estimated Annual Premium</h4>
+                            <p id="estimated-premium">$0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for messages -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-title">Message</h3>
+            <p id="modal-message"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
